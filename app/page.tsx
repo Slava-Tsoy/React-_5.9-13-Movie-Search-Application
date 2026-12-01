@@ -1,9 +1,9 @@
+import MovieList from '@/modules/movies/components/MovieList';
+
 export default function Home() {
 	return (
 		<>
-			<div>text</div>
-			<div>text</div>
-			<div>text</div>
+			<MovieList />
 		</>
 	);
 }

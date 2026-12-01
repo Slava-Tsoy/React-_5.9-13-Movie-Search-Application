@@ -1,4 +1,7 @@
 import type { Metadata } from 'next';
+import { Suspense } from 'react';
+import { AntdRegistry } from '@ant-design/nextjs-registry';
+import { ConfigProvider } from 'antd';
 import { Inter } from 'next/font/google';
 import './globals.css';
 
@@ -17,9 +20,21 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
 	return (
 		<html lang="en" className={`${inter.variable} h-full antialiased`}>
 			<body className="min-h-full flex flex-col items-center">
-				<div className="wrapper w-full max-w-250 flex-1">
-					{children}
-				</div>
+				<Suspense fallback={null}>
+					<AntdRegistry>
+						<ConfigProvider
+							theme={{
+								token: {
+									fontFamily: `${inter.variable}, sans-serif`,
+								},
+							}}
+						>
+							<div className="wrapper w-full max-w-250 flex-1">
+								{children}
+							</div>
+						</ConfigProvider>
+					</AntdRegistry>
+				</Suspense>
 			</body>
 		</html>
 	);
