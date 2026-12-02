@@ -4,6 +4,7 @@ import { AntdRegistry } from '@ant-design/nextjs-registry';
 import { ConfigProvider } from 'antd';
 import { Inter } from 'next/font/google';
 import './globals.css';
+import Loading from './loading';
 
 const inter = Inter({
 	variable: '--font-inter',
@@ -20,7 +21,7 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
 	return (
 		<html lang="en" className={`${inter.variable} h-full antialiased`}>
 			<body className="min-h-full flex flex-col items-center">
-				<Suspense fallback={null}>
+				<Suspense fallback={<Loading />}>
 					<AntdRegistry>
 						<ConfigProvider
 							theme={{

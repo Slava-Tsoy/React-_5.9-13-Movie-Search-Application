@@ -1,6 +1,7 @@
 import Image from 'next/image';
 import { parseISO, format } from 'date-fns';
 import { IMG_URL } from '@/modules/movies/api/config';
+import GenreList from './GenreList';
 
 export interface Movie {
 	id: number;
@@ -19,8 +20,7 @@ interface Props {
 	card: Movie;
 }
 
-export default function MovieCard(props: Props) {
-	const { card } = props;
+export default function MovieCard({ card }: Props) {
 	const date = format(parseISO(card.release_date), 'MMMM d, yyyy');
 
 	return (
@@ -32,11 +32,13 @@ export default function MovieCard(props: Props) {
 					className="object-cover"
 					src={IMG_URL + card.poster_path}
 					alt={card.title}
+					loading="eager"
 				/>
 			</div>
-			<div className="flex flex-col gap-2 grow min-w-45.75 px-5 py-3">
+			<div className="flex flex-col gap-2 grow min-w-60.75 px-5 py-3">
 				<div className="text-xl">{card.title}</div>
 				<div className="text-xs text-[#827E7E]">{date}</div>
+				<GenreList />
 				<div className="relative text-xs grow overflow-hidden">
 					<div className="absolute w-full top-0 left-0">
 						{card.overview}
