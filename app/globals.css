@@ -2,7 +2,6 @@
 
 :root {
 	--background: #f7f7f7;
-	--foreground: #ffffff;
 	--text-color: #000000;
 }
 
@@ -14,9 +13,4 @@
 body {
 	background: var(--background);
 	color: var(--text-color);
-}
-
-.wrapper {
-	background: var(--foreground);
-	padding: calc(var(--spacing) * 6) calc(var(--spacing) * 9);
 }

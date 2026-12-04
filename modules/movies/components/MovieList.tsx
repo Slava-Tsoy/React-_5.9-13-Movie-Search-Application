@@ -7,6 +7,7 @@ export interface Movie {
 			card: {
 				id: number;
 				title: string;
+				original_title: string;
 				poster_path: string;
 				overview: string;
 				release_date: string;
@@ -32,6 +33,7 @@ export default function MovieList({ items }: Props) {
 					card: {
 						id: number;
 						title: string;
+						original_title: string;
 						poster_path: string;
 						overview: string;
 						release_date: string;

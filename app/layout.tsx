@@ -30,7 +30,7 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
 								},
 							}}
 						>
-							<div className="wrapper w-full max-w-250 flex-1">
+							<div className="w-full max-w-275 flex-1 bg-white p-4 md:px-9 md:py-6">
 								{children}
 							</div>
 						</ConfigProvider>
