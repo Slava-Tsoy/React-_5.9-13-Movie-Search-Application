@@ -20,7 +20,7 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: LayoutProps<'/'>) {
 	return (
 		<html lang="en" className={`${inter.variable} h-full antialiased`}>
-			<body className="min-h-full flex flex-col items-center">
+			<body className="min-h-full min-w-95 overflow-x-auto flex flex-col items-center">
 				<Suspense fallback={<Loading />}>
 					<AntdRegistry>
 						<ConfigProvider

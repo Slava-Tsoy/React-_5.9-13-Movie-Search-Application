@@ -1,6 +1,6 @@
 'use client';
 
-import React from 'react';
+import React, { useState } from 'react';
 import { toCleanSlug } from '@/shared/utils/toCleanSlug';
 
 interface Props {
@@ -12,35 +12,70 @@ interface Props {
 export default function Title({ id, title, original_title }: Props) {
 	const slug = toCleanSlug(original_title);
 	const link = `${id}-${slug}`;
+	const [isHovered, setIsHovered] = useState(false);
 
-	const handleClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
+	const PIXELS_PER_SECOND = 50;
+	const START_DELAY_SECONDS = 0.4;
+
+	const handleClick = (e: React.SyntheticEvent<HTMLAnchorElement>) => {
 		e.preventDefault();
 	};
 
-	const handleEnter = (e: React.MouseEvent<HTMLDivElement>) => {
+	const handleEnter = (e: React.SyntheticEvent<HTMLDivElement>) => {
 		const el = e.currentTarget;
 		const diff = el.scrollWidth - el.clientWidth;
 
 		if (diff > 0) {
+			setIsHovered(true);
+
+			const duration = Math.max(diff / PIXELS_PER_SECOND, 0.5);
+
+			el.style.transitionDelay = `${START_DELAY_SECONDS}s`;
+			el.style.transitionDuration = `${duration}s`;
 			el.style.transform = `translateX(-${diff}px)`;
 		}
 	};
 
-	const handleLeave = (e: React.MouseEvent<HTMLDivElement>) => {
+	const handleLeave = (e: React.SyntheticEvent<HTMLDivElement>) => {
+		const el = e.currentTarget;
+		const diff = el.scrollWidth - el.clientWidth;
+
+		setIsHovered(false);
+
+		el.style.transitionDelay = '0s';
+
+		if (diff > 0) {
+			const returnDuration = Math.max(
+				diff / (PIXELS_PER_SECOND * 1.5),
+				0.3,
+			);
+
+			el.style.transitionDuration = `${returnDuration}s`;
+		}
+
 		e.currentTarget.style.transform = 'translateX(0px)';
 	};
 
 	return (
-		<div className="text-xl overflow-hidden whitespace-nowrap relative after:absolute after:top-0 after:bottom-0 after:left-full after:shadow-[0_0_12px_12px_white]">
+		<div className="text-xl overflow-hidden whitespace-nowrap relative">
 			<div
 				onMouseEnter={handleEnter}
 				onMouseLeave={handleLeave}
-				className="transition-transform duration-1000 ease-linear"
+				onTouchStart={handleEnter}
+				onTouchEnd={handleLeave}
+				onTouchCancel={handleLeave}
+				className="transition-transform ease-linear"
 			>
 				<a href={link} onClick={handleClick}>
 					{title}
 				</a>
 			</div>
+			<div
+				className={`pointer-events-none absolute inset-y-0 left-full shadow-[0_0_12px_12px_white] transition-opacity duration-300 ${isHovered ? 'opacity-0 delay-400' : 'opacity-100 delay-0'}`}
+			></div>
+			<div
+				className={`pointer-events-none absolute inset-y-0 right-full shadow-[0_0_12px_12px_white] transition-opacity duration-300 ${isHovered ? 'opacity-100 delay-400' : 'opacity-0 delay-0'}`}
+			></div>
 		</div>
 	);
 }
