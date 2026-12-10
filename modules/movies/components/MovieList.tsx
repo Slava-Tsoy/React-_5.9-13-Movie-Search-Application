@@ -27,7 +27,7 @@ interface Props {
 
 export default function MovieList({ items }: Props) {
 	return (
-		<div className="flex flex-wrap gap-9">
+		<div className="flex flex-wrap gap-4 md:gap-9">
 			{items.map(
 				(
 					card: {

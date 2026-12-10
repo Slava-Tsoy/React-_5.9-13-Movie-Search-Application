@@ -4,7 +4,7 @@ import { AntdRegistry } from '@ant-design/nextjs-registry';
 import { ConfigProvider } from 'antd';
 import { Inter } from 'next/font/google';
 import './globals.css';
-import Loading from './loading';
+import OfflineBanner from '@/shared/components/OfflineBanner';
 
 const inter = Inter({
 	variable: '--font-inter',
@@ -20,17 +20,25 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: LayoutProps<'/'>) {
 	return (
 		<html lang="en" className={`${inter.variable} h-full antialiased`}>
-			<body className="min-h-full min-w-95 overflow-x-auto flex flex-col items-center">
-				<Suspense fallback={<Loading />}>
+			<body
+				className={`${inter.className} min-h-full min-w-95 overflow-x-auto flex flex-col items-center`}
+			>
+				<Suspense fallback={null}>
 					<AntdRegistry>
 						<ConfigProvider
 							theme={{
 								token: {
-									fontFamily: `${inter.variable}, sans-serif`,
+									fontFamily: 'inter',
+								},
+								components: {
+									Spin: {
+										dotSizeLG: 64,
+									},
 								},
 							}}
 						>
-							<div className="w-full max-w-275 flex-1 bg-white p-4 md:px-9 md:py-6">
+							<div className="w-full max-w-275 bg-white flex flex-col flex-1 gap-4 p-4 md:gap-6 md:px-9 md:py-6">
+								<OfflineBanner />
 								{children}
 							</div>
 						</ConfigProvider>

@@ -1,26 +1,58 @@
 'use client';
 
 import Link from 'next/link';
-import { MdErrorOutline, MdHome, MdRefresh } from 'react-icons/md';
+import { Alert } from 'antd';
+import { MdErrorOutline, MdHome, MdRefresh, MdWifiOff } from 'react-icons/md';
 
 export default function Error({
+	error,
 	reset,
 }: {
 	error: Error & { digest?: string };
 	reset: () => void;
 }) {
+	const isNetworkError =
+		(typeof navigator !== 'undefined' && !navigator.onLine) ||
+		/fetch failed|failed to fetch|network|enotfound|econnrefused/i.test(
+			error.message,
+		);
+
 	return (
-		<div className="flex min-h-[70vh] flex-col items-center justify-center px-4 text-center">
-			<div className="mb-4 rounded-full bg-red-100 p-4 text-red-600">
-				<MdErrorOutline size={48} className="animate-pulse" />
-			</div>
-			<h2 className="mb-2 text-2xl font-bold text-gray-900">
-				Something went wrong!
-			</h2>
-			<p className="mb-6 max-w-md text-gray-600">
-				An unexpected error occurred while loading the page. Try
-				refreshing the page or returning to the home page.
-			</p>
+		<div className="flex min-h-[70vh] flex-col items-center justify-center gap-4 px-4">
+			<Alert
+				className="mb-6 w-full max-w-lg"
+				type="error"
+				showIcon
+				icon={
+					isNetworkError ? (
+						<MdWifiOff size={28} className="animate-pulse" />
+					) : (
+						<MdErrorOutline size={28} className="animate-pulse" />
+					)
+				}
+				title={
+					<span className="text-lg font-bold">
+						{isNetworkError
+							? 'No internet connection'
+							: 'Something went wrong!'}
+					</span>
+				}
+				description={
+					<div className="flex flex-col gap-1">
+						<p>
+							{isNetworkError
+								? 'Check your internet connection and try again.'
+								: 'An unexpected error occurred while loading the page. Try refreshing the page or returning to the home page.'}
+						</p>
+						{error.message && (
+							<p className="text-xs text-red-700/80 font-mono">
+								Details: {error.message}
+							</p>
+						)}
+					</div>
+				}
+			/>
+
 			<div className="flex flex-wrap items-center justify-center gap-4">
 				<button
 					onClick={() => reset()}
