@@ -21,8 +21,8 @@
 ### 1. Клонируйте репозиторий
 
 ```bash
-git clone <ссылка-на-ваш-репозиторий>
-cd <папка-проекта>
+git clone <https://github.com/Slava-Tsoy/React-_5.9-13-Movie-Search-Application.git>
+cd <movie-search-app>
 ```
 
 ### 2. Установите зависимости
