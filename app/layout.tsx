@@ -47,7 +47,7 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
 								},
 							}}
 						>
-							<div className="w-full max-w-275 bg-white flex flex-col flex-1 gap-4 p-4 md:gap-6 md:px-9 md:py-6">
+							<div className="w-full max-w-275 bg-white flex flex-col flex-1 gap-4 p-4 md:gap-9 md:px-9 md:py-6">
 								<OfflineBanner />
 								{children}
 							</div>

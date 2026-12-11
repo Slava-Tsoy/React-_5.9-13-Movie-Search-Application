@@ -26,7 +26,7 @@ interface Props {
 
 export default function MovieCard({ card }: Props) {
 	return (
-		<div className="w-full px-3 py-2 md:p-0 md:w-[calc(50%-1.125rem)] shadow-[0_4px_12px_rgba(0,0,0,0.15)]">
+		<div className="w-full px-3 py-2 bg-white md:p-0 md:w-[calc(50%-1.125rem)] shadow-[0_4px_12px_rgba(0,0,0,0.15)]">
 			<div className="flex">
 				{card.poster_path && (
 					<div className="w-full max-w-16.75 md:max-w-45.75 min-w-0">

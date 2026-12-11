@@ -1,5 +1,6 @@
 import { Suspense } from 'react';
 import Loading from './loading';
+import SearchInput from '@/modules/movies/components/SearchInput';
 import MoviesData from '@/modules/movies/components/MoviesData';
 
 interface Props {
@@ -16,7 +17,8 @@ export default async function Home({ searchParams }: Props) {
 
 	return (
 		<>
-			<Suspense fallback={<Loading />}>
+			<SearchInput defaultValue={resolvedParams.query ?? ''} />
+			<Suspense key={`${query}-${currentPage}`} fallback={<Loading />}>
 				<MoviesData query={query} page={currentPage} />
 			</Suspense>
 		</>

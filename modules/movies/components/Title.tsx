@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState } from 'react';
+import { useState, type SyntheticEvent } from 'react';
 import { toCleanSlug } from '@/shared/utils/toCleanSlug';
 
 interface Props {
@@ -17,11 +17,11 @@ export default function Title({ id, title, original_title }: Props) {
 	const PIXELS_PER_SECOND = 50;
 	const START_DELAY_SECONDS = 0.4;
 
-	const handleClick = (e: React.SyntheticEvent<HTMLAnchorElement>) => {
+	const handleClick = (e: SyntheticEvent<HTMLAnchorElement>) => {
 		e.preventDefault();
 	};
 
-	const handleEnter = (e: React.SyntheticEvent<HTMLDivElement>) => {
+	const handleEnter = (e: SyntheticEvent<HTMLDivElement>) => {
 		const el = e.currentTarget;
 		const diff = el.scrollWidth - el.clientWidth;
 
@@ -36,7 +36,7 @@ export default function Title({ id, title, original_title }: Props) {
 		}
 	};
 
-	const handleLeave = (e: React.SyntheticEvent<HTMLDivElement>) => {
+	const handleLeave = (e: SyntheticEvent<HTMLDivElement>) => {
 		const el = e.currentTarget;
 		const diff = el.scrollWidth - el.clientWidth;
 

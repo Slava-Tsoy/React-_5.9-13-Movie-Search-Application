@@ -1,3 +1,4 @@
+import { Empty } from 'antd';
 import MovieList from './MovieList';
 import MoviesPagination from './MoviesPagination';
 import { API_KEY, BASE_URL } from '../api/config';
@@ -23,6 +24,10 @@ export default async function MoviesData({ query, page }: Props) {
 	}
 
 	const { results, total_pages, total_results } = await res.json();
+
+	if (!results || results.length === 0) {
+		return <Empty description={`No movies found for "${query}"`} />;
+	}
 
 	return (
 		<>

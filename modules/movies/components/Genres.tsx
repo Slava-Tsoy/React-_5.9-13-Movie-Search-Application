@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState } from 'react';
+import { useState, type SyntheticEvent } from 'react';
 import { ALL_GENRES } from '../constants/tmdb-genres';
 
 interface Props {
@@ -13,11 +13,11 @@ export default function Genres({ genre_ids }: Props) {
 	const PIXELS_PER_SECOND = 50;
 	const START_DELAY_SECONDS = 0.4;
 
-	const handleClick = (e: React.SyntheticEvent<HTMLAnchorElement>) => {
+	const handleClick = (e: SyntheticEvent<HTMLAnchorElement>) => {
 		e.preventDefault();
 	};
 
-	const handleEnter = (e: React.SyntheticEvent<HTMLUListElement>) => {
+	const handleEnter = (e: SyntheticEvent<HTMLUListElement>) => {
 		const el = e.currentTarget;
 		const diff = el.scrollWidth - el.clientWidth;
 
@@ -32,7 +32,7 @@ export default function Genres({ genre_ids }: Props) {
 		}
 	};
 
-	const handleLeave = (e: React.SyntheticEvent<HTMLUListElement>) => {
+	const handleLeave = (e: SyntheticEvent<HTMLUListElement>) => {
 		const el = e.currentTarget;
 		const diff = el.scrollWidth - el.clientWidth;
 
@@ -74,7 +74,7 @@ export default function Genres({ genre_ids }: Props) {
 							<a
 								href={genre.link}
 								onClick={handleClick}
-								className="block bg-[#FAFAFA] border border-[#D9D9D9] rounded-sm px-1 py-0.5"
+								className="block bg-[#FAFAFA] border border-[#D9D9D9] rounded-sm px-1 py-0.5 text-nowrap"
 							>
 								{genre.name}
 							</a>
