@@ -34,6 +34,16 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
 									Spin: {
 										dotSizeLG: 64,
 									},
+									Pagination: {
+										itemActiveBg: '#1890FF',
+										itemActiveColor: '#ffffff',
+										itemActiveColorHover: '#ffffff',
+										itemBg: '#ffffff',
+										borderRadius: 4,
+										itemSize: 22,
+										fontSize: 12,
+										fontWeightStrong: 400,
+									},
 								},
 							}}
 						>
