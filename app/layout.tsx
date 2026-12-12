@@ -5,6 +5,7 @@ import { ConfigProvider } from 'antd';
 import { Inter } from 'next/font/google';
 import './globals.css';
 import OfflineBanner from '@/shared/components/OfflineBanner';
+import GuestSessionProvider from '@/modules/movies/components/GuestSessionProvider';
 
 const inter = Inter({
 	variable: '--font-inter',
@@ -47,10 +48,12 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
 								},
 							}}
 						>
-							<div className="w-full max-w-275 bg-white flex flex-col flex-1 gap-4 p-4 md:gap-9 md:px-9 md:py-6">
-								<OfflineBanner />
-								{children}
-							</div>
+							<GuestSessionProvider>
+								<div className="w-full max-w-275 bg-white flex flex-col flex-1 gap-4 p-4 md:gap-9 md:px-9 md:py-6">
+									<OfflineBanner />
+									{children}
+								</div>
+							</GuestSessionProvider>
 						</ConfigProvider>
 					</AntdRegistry>
 				</Suspense>
