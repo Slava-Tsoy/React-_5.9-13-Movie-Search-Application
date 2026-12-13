@@ -40,6 +40,8 @@ export default function GuestSessionProvider({
 					};
 
 					if (new Date(parsed.expires_at).getTime() > Date.now()) {
+						document.cookie = `guest_session_id=${parsed.guest_session_id}; path=/; max-age=86400; SameSite=Lax`;
+
 						if (!ignore) {
 							setGuestSessionId(parsed.guest_session_id);
 						}
@@ -68,6 +70,8 @@ export default function GuestSessionProvider({
 							expires_at: data.expires_at,
 						}),
 					);
+
+					document.cookie = `guest_session_id=${data.guest_session_id}; path=/; max-age=86400; SameSite=Lax`;
 
 					if (!ignore) {
 						setGuestSessionId(data.guest_session_id);

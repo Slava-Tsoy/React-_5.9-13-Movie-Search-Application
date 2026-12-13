@@ -5,18 +5,20 @@ import Title from './Title';
 import ReleaseDate from './ReleaseDate';
 import Genres from './Genres';
 import { Overview, Description } from './Overview';
+import MovieRate from './MovieRate';
 
 export interface Movie {
 	id: number;
 	title: string;
 	original_title: string;
-	poster_path: string | null;
+	poster_path: string;
 	overview: string;
 	release_date: string;
 	popularity: number;
 	vote_average: number;
 	vote_count: number;
 	genre_ids: Array<number>;
+	rating?: number;
 }
 
 interface Props {
@@ -50,10 +52,24 @@ export default function MovieCard({ card }: Props) {
 					/>
 					<ReleaseDate release_date={card.release_date} />
 					<Genres genre_ids={card.genre_ids} />
-					{card.overview && <Overview overview={card.overview} />}
+					<div className="flex-col gap-2 grow hidden md:flex">
+						{card.overview && <Overview overview={card.overview} />}
+						<MovieRate
+							movieId={card.id}
+							initialRating={card.rating ?? 0}
+							justify="start"
+						/>
+					</div>
 				</div>
 			</div>
-			{card.overview && <Description overview={card.overview} />}
+			<div className="mt-2 flex flex-col gap-2 md:hidden">
+				{card.overview && <Description overview={card.overview} />}
+				<MovieRate
+					movieId={card.id}
+					initialRating={card.rating ?? 0}
+					justify="end"
+				/>
+			</div>
 		</div>
 	);
 }

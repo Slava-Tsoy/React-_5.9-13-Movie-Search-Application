@@ -15,6 +15,7 @@ export interface Movie {
 				vote_average: number;
 				vote_count: number;
 				genre_ids: Array<number>;
+				rating?: number;
 			},
 			key: number,
 		) => JSX.Element,
@@ -41,6 +42,7 @@ export default function MovieList({ items }: Props) {
 						vote_average: number;
 						vote_count: number;
 						genre_ids: Array<number>;
+						rating?: number;
 					},
 					key: number,
 				) => {

@@ -45,6 +45,11 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
 										fontSize: 12,
 										fontWeightStrong: 400,
 									},
+									Tabs: {
+										horizontalMargin: '0',
+										horizontalItemPadding: '12px',
+										horizontalItemGutter: 16,
+									},
 								},
 							}}
 						>
