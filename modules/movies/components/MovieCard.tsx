@@ -2,6 +2,7 @@ import Image from 'next/image';
 import { IMG_URL } from '@/modules/movies/api/config';
 
 import Title from './Title';
+import VoteBadge from './VoteBadge';
 import ReleaseDate from './ReleaseDate';
 import Genres from './Genres';
 import { Overview, Description } from './Overview';
@@ -44,20 +45,23 @@ export default function MovieCard({ card }: Props) {
 						</div>
 					</div>
 				)}
-				<div className="flex flex-col gap-2 grow min-w-65.75 px-3 py-0 md:ps-5 md:p-3">
-					<Title
-						id={card.id}
-						title={card.title}
-						original_title={card.original_title}
-					/>
+				<div className="flex flex-col gap-2 grow min-w-65.75 p-0 pl-3 md:ps-5 md:p-3">
+					<div className="flex items-center justify-between gap-2">
+						<Title
+							id={card.id}
+							title={card.title}
+							original_title={card.original_title}
+						/>
+						<VoteBadge voteAverage={card.vote_average} />
+					</div>
 					<ReleaseDate release_date={card.release_date} />
 					<Genres genre_ids={card.genre_ids} />
 					<div className="flex-col gap-2 grow hidden md:flex">
-						{card.overview && <Overview overview={card.overview} />}
+						<Overview overview={card.overview} />
 						<MovieRate
 							movieId={card.id}
 							initialRating={card.rating ?? 0}
-							justify="start"
+							align="justify-start"
 						/>
 					</div>
 				</div>
@@ -67,7 +71,7 @@ export default function MovieCard({ card }: Props) {
 				<MovieRate
 					movieId={card.id}
 					initialRating={card.rating ?? 0}
-					justify="end"
+					align="justify-end"
 				/>
 			</div>
 		</div>

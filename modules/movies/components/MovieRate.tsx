@@ -8,13 +8,13 @@ import { useGuestSession } from './GuestSessionProvider';
 interface Props {
 	movieId: number;
 	initialRating?: number;
-	justify?: string;
+	align?: string;
 }
 
 export default function MovieRate({
 	movieId,
 	initialRating = 0,
-	justify = '',
+	align = '',
 }: Props) {
 	const { guestSessionId } = useGuestSession();
 	const router = useRouter();
@@ -65,7 +65,7 @@ export default function MovieRate({
 			value={rating}
 			disabled={isSubmitting}
 			onChange={handleRateChange}
-			className={`text-sm! flex! flex-nowrap! justify-${justify}`}
+			className={`text-base! flex! flex-nowrap! ${align}`}
 		/>
 	);
 }

@@ -57,7 +57,7 @@ export default function Title({ id, title, original_title }: Props) {
 	};
 
 	return (
-		<div className="text-xl overflow-hidden whitespace-nowrap relative">
+		<div className="text-xl overflow-hidden whitespace-nowrap relative grow">
 			<div
 				onMouseEnter={handleEnter}
 				onMouseLeave={handleLeave}
