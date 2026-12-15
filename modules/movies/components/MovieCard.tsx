@@ -55,7 +55,9 @@ export default function MovieCard({ card }: Props) {
 						<VoteBadge voteAverage={card.vote_average} />
 					</div>
 					<ReleaseDate release_date={card.release_date} />
-					<Genres genre_ids={card.genre_ids} />
+					{card.genre_ids && card.genre_ids.length > 0 && (
+						<Genres genre_ids={card.genre_ids} />
+					)}
 					<div className="flex-col gap-2 grow hidden md:flex">
 						<Overview overview={card.overview} />
 						<MovieRate

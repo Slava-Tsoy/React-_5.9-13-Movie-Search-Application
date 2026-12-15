@@ -1,26 +1,9 @@
 import { NextResponse } from 'next/server';
-import { API_KEY, BASE_URL } from '@/modules/movies/api/config';
+import { createGuestSession } from '@/modules/movies/api/createGuestSession';
 
 export async function GET() {
 	try {
-		const url = `${BASE_URL}/authentication/guest_session/new?api_key=${API_KEY}`;
-		const options = {
-			method: 'GET',
-			cache: 'no-store' as const,
-			headers: {
-				accept: 'application/json',
-			},
-		};
-		const res = await fetch(url, options);
-
-		if (!res.ok) {
-			return NextResponse.json(
-				{ error: `TMDB error: ${res.status}` },
-				{ status: res.status },
-			);
-		}
-
-		const data = await res.json();
+		const data = await createGuestSession();
 
 		return NextResponse.json(data);
 	} catch {

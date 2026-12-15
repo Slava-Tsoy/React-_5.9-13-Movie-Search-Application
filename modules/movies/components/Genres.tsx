@@ -1,19 +1,26 @@
 'use client';
 
-import { useState, type SyntheticEvent } from 'react';
-import { ALL_GENRES } from '../constants/tmdb-genres';
+import { useState, type SyntheticEvent, type MouseEvent } from 'react';
+import Link from 'next/link';
+import { useGenres } from './GenresProvider';
+import { toCleanSlug } from '@/shared/utils/toCleanSlug';
 
 interface Props {
-	genre_ids: Array<number>;
+	genre_ids: number[];
 }
 
 export default function Genres({ genre_ids }: Props) {
 	const [isHovered, setIsHovered] = useState(false);
+	const { genresMap } = useGenres();
+
+	if (!genre_ids || genre_ids.length === 0 || genresMap.size === 0) {
+		return null;
+	}
 
 	const PIXELS_PER_SECOND = 50;
 	const START_DELAY_SECONDS = 0.4;
 
-	const handleClick = (e: SyntheticEvent<HTMLAnchorElement>) => {
+	const handleClick = (e: MouseEvent<HTMLAnchorElement>) => {
 		e.preventDefault();
 	};
 
@@ -63,21 +70,23 @@ export default function Genres({ genre_ids }: Props) {
 				className="text-xs flex gap-2 transition-transform ease-linear"
 			>
 				{genre_ids.map((id: number, key: number) => {
-					const genre = ALL_GENRES.find((elem) => elem.id === id);
+					const genre = genresMap.get(id);
 
 					if (!genre) {
 						return null;
 					}
 
+					const slug = `${genre.id}-${toCleanSlug(genre.original_name)}`;
+
 					return (
 						<li key={key}>
-							<a
-								href={genre.link}
+							<Link
+								href={`/genre/${slug}`}
 								onClick={handleClick}
 								className="block bg-[#FAFAFA] border border-[#D9D9D9] rounded-sm px-1 py-0.5 text-nowrap"
 							>
 								{genre.name}
-							</a>
+							</Link>
 						</li>
 					);
 				})}

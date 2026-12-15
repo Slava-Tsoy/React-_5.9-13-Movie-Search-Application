@@ -6,6 +6,7 @@ import { Inter } from 'next/font/google';
 import './globals.css';
 import OfflineBanner from '@/shared/components/OfflineBanner';
 import GuestSessionProvider from '@/modules/movies/components/GuestSessionProvider';
+import GenresProvider from '@/modules/movies/components/GenresProvider';
 
 const inter = Inter({
 	variable: '--font-inter',
@@ -54,10 +55,12 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
 							}}
 						>
 							<GuestSessionProvider>
-								<div className="w-full max-w-275 bg-white flex flex-col flex-1 gap-4 p-4 md:gap-9 md:px-9 md:py-6">
-									<OfflineBanner />
-									{children}
-								</div>
+								<GenresProvider>
+									<div className="w-full max-w-275 bg-white flex flex-col flex-1 gap-4 p-4 md:gap-9 md:px-9 md:py-6">
+										<OfflineBanner />
+										{children}
+									</div>
+								</GenresProvider>
 							</GuestSessionProvider>
 						</ConfigProvider>
 					</AntdRegistry>

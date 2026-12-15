@@ -1,6 +1,7 @@
 'use client';
 
-import { useState, type SyntheticEvent } from 'react';
+import { useState, type SyntheticEvent, type MouseEvent } from 'react';
+import Link from 'next/link';
 import { toCleanSlug } from '@/shared/utils/toCleanSlug';
 
 interface Props {
@@ -10,14 +11,13 @@ interface Props {
 }
 
 export default function Title({ id, title, original_title }: Props) {
-	const slug = toCleanSlug(original_title);
-	const link = `${id}-${slug}`;
+	const slug = `${id}-${toCleanSlug(original_title)}`;
 	const [isHovered, setIsHovered] = useState(false);
 
 	const PIXELS_PER_SECOND = 50;
 	const START_DELAY_SECONDS = 0.4;
 
-	const handleClick = (e: SyntheticEvent<HTMLAnchorElement>) => {
+	const handleClick = (e: MouseEvent<HTMLAnchorElement>) => {
 		e.preventDefault();
 	};
 
@@ -66,9 +66,9 @@ export default function Title({ id, title, original_title }: Props) {
 				onTouchCancel={handleLeave}
 				className="transition-transform ease-linear"
 			>
-				<a href={link} onClick={handleClick}>
+				<Link href={`/movie/${slug}`} onClick={handleClick}>
 					{title}
-				</a>
+				</Link>
 			</div>
 			<div
 				className={`pointer-events-none absolute inset-y-0 left-full shadow-[0_0_12px_12px_white] transition-opacity duration-300 ${isHovered ? 'opacity-0 delay-400' : 'opacity-100 delay-0'}`}
