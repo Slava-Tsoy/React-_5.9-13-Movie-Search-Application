@@ -23,6 +23,7 @@
 /.vscode/
 /.husky/
 structure.txt
+/constants
 
 # misc
 .DS_Store
