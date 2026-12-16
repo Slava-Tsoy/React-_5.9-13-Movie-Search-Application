@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import { Rate, message } from 'antd';
 import { useRouter } from 'next/navigation';
-import { useGuestSession } from './GuestSessionProvider';
+import { useGuestSession } from '../../providers/GuestSessionProvider';
 
 interface Props {
 	movieId: number;

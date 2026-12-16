@@ -58,18 +58,58 @@ npm run dev
 ## 📁 Структура проекта
 
 ```text
-movie-search-app/
-	app/
-		layout.tsx            # Общий каркас (шрифты, шапка, провайдеры)
-		page.tsx              # Главная страница: читает searchParams и рендерит выдачу
-		loading.tsx           # Скелетоны карточек при первичной загрузке
-		error.tsx             # Обработка ошибок API
-	modules/
-		movies/               # Всё, что касается фильмов
-			api/              # Запросы к TMDB / Кинопоиску (серверные функции + маппинг данных)
-			components/       # MovieCard, MovieList, SearchBar, Pagination
-			constants/        # Константы
-	shared/
-		components/           # OfflineBanner
-		utils/                # Утилиты
+├── app/                                  # Маршрутизация Next.js App Router
+│   ├── api/                              # Серверные HTTP-эндпоинты
+│   │   ├── genres/
+│   │   │   └── route.ts                  # GET /api/genres
+│   │   ├── guest-session/
+│   │   │   └── route.ts                  # GET /api/guest-session
+│   │   └── rate-movie/
+│   │       └── route.ts                  # POST /api/rate-movie
+│   ├── error.tsx                         # Глобальный перехватчик ошибок (Alert из Antd)
+│   ├── globals.css                       # Глобальные стили и настройки Tailwind CSS
+│   ├── layout.tsx                        # Корневой макет (AntdRegistry, ConfigProvider, Провайдеры, OfflineBanner)
+│   ├── loading.tsx                       # Индикатор загрузки для Suspense (Spin из Antd)
+│   └── page.tsx                          # Главная страница (MoviesTabs, SearchInput, Suspense)
+│
+├── modules/                              # Бизнес-логика и UI конкретных доменов
+│   └── movies/                           # Модуль работы с фильмами (TMDB API)
+│       ├── api/                          # Серверные функции запросов к TMDB
+│       │   ├── config.ts                 # Константы (BASE_URL, IMG_URL, API_KEY)
+│       │   ├── createGuestSession.ts     # Запрос новой гостевой сессии
+│       │   ├── getGenres.ts              # Запрос и объединение RU/EN жанров
+│       │   └── getMovieRate.ts           # Отправка и удаление оценки фильма
+│       ├── components/                   # Компоненты модуля фильмов
+│       │   ├── MovieCard/                # Составная карточка фильма и её подкомпоненты
+│       │   │   ├── Genres.tsx            # Бейджи жанров (читают GenresContext)
+│       │   │   ├── MovieCard.tsx         # Основная разметка карточки
+│       │   │   ├── Poster.tsx            # Постер с увеличением в Modal при клике
+│       │   │   ├── MovieRate.tsx         # Звёздный рейтинг (Rate из Antd)
+│       │   │   ├── Overview.tsx          # Описание с обрезкой текста и опцией прокрутки
+│       │   │   ├── ReleaseDate.tsx       # Форматирование даты релиза (date-fns)
+│       │   │   ├── Title.tsx             # Заголовок фильма в карточке
+│       │   │   ├── VoteBadge.tsx         # Цветной круг среднего рейтинга
+│       │   │   └── index.ts              # Реэкспорт MovieCard
+│       │   ├── MovieList.tsx             # Сетка карточек фильмов
+│       │   ├── MoviesData.tsx            # Серверный компонент загрузки поиска + оценок
+│       │   ├── RatedMoviesData.tsx       # Серверный компонент загрузки оценённых фильмов
+│       │   ├── MoviesPagination.tsx      # Серверная пагинация через URL (?page=)
+│       │   ├── MoviesTabs.tsx            # Вкладки Search и Rated (?tab=)
+│       │   └── SearchInput.tsx           # Поле поиска с debounce из lodash
+│       └── providers/                    # Клиентские React-провайдеры контекста
+│           ├── GenresProvider.tsx        # Контекст словаря жанров
+│           └── GuestSessionProvider.tsx  # Контекст и инициализация гостевой сессии
+│
+├── shared/                               # Переиспользуемый код, не привязанный к фильмам
+│   ├── components/                       # Общие UI-компоненты
+│   │   └── OfflineBanner.tsx             # Клиентский индикатор потери сети
+│   └── utils/                            # Вспомогательные чистые функции
+│       ├── toCleanSlug.ts                # Формирование чистого URL-слага из строки
+│       └── truncateText.ts               # Обрезка текста без разрыва слов
+│
+├── public/                               # Статические файлы
+│   └── no-poster.jpg                     # Локальная заглушка для фильмов без обложки
+│
+├── .env.local                            # Секретные переменные окружения (API_KEY)
+└── next.config.ts                        # Конфигурация Next.js
 ```

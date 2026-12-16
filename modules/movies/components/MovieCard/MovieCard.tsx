@@ -1,12 +1,9 @@
-// import Image from 'next/image';
-// import { IMG_URL } from '@/modules/movies/api/config';
-
-import MoviePoster from './MoviePoster';
+import Poster from './Poster';
 import Title from './Title';
 import VoteBadge from './VoteBadge';
 import ReleaseDate from './ReleaseDate';
 import Genres from './Genres';
-import { Overview, Description } from './Overview';
+import Overview from './Overview';
 import MovieRate from './MovieRate';
 
 export interface Movie {
@@ -34,7 +31,7 @@ export default function MovieCard({ card }: Props) {
 			<div className="flex">
 				<div className="w-full max-w-16.75 md:max-w-45.75 min-w-0">
 					<div className="relative aspect-16.75/25.75 md:aspect-45.75/70.25 w-full">
-						<MoviePoster
+						<Poster
 							poster_path={card.poster_path}
 							title={card.title}
 						/>
@@ -54,7 +51,7 @@ export default function MovieCard({ card }: Props) {
 						<Genres genre_ids={card.genre_ids} />
 					)}
 					<div className="flex-col gap-2 grow hidden md:flex">
-						<Overview overview={card.overview} />
+						<Overview overview={card.overview} scrollable={true} />
 						<MovieRate
 							movieId={card.id}
 							initialRating={card.rating ?? 0}
@@ -64,7 +61,7 @@ export default function MovieCard({ card }: Props) {
 				</div>
 			</div>
 			<div className="mt-2 flex flex-col gap-2 md:hidden">
-				{card.overview && <Description overview={card.overview} />}
+				{card.overview && <Overview overview={card.overview} />}
 				<MovieRate
 					movieId={card.id}
 					initialRating={card.rating ?? 0}

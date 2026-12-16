@@ -1,14 +1,14 @@
 'use client';
 
 import Image from 'next/image';
-import { IMG_URL } from '../api/config';
+import { IMG_URL } from '../../api/config';
 
 interface Props {
 	poster_path: string | null;
 	title: string;
 }
 
-export default function MoviePoster({ poster_path, title }: Props) {
+export default function Poster({ poster_path, title }: Props) {
 	const image_url = poster_path
 		? `${IMG_URL + poster_path}`
 		: '/no-poster.jpg';

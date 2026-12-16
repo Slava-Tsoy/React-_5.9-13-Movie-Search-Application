@@ -5,11 +5,11 @@ import { ConfigProvider } from 'antd';
 import { Inter } from 'next/font/google';
 import './globals.css';
 import OfflineBanner from '@/shared/components/OfflineBanner';
-import GuestSessionProvider from '@/modules/movies/components/GuestSessionProvider';
+import GuestSessionProvider from '@/modules/movies/providers/GuestSessionProvider';
 import { getGenres } from '@/modules/movies/api/getGenres';
 import GenresProvider, {
 	type Genre,
-} from '@/modules/movies/components/GenresProvider';
+} from '@/modules/movies/providers/GenresProvider';
 
 const inter = Inter({
 	variable: '--font-inter',

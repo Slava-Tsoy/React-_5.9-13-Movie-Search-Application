@@ -2,7 +2,7 @@
 
 import { useState, type SyntheticEvent, type MouseEvent } from 'react';
 import Link from 'next/link';
-import { useGenres } from './GenresProvider';
+import { useGenres } from '../../providers/GenresProvider';
 import { toCleanSlug } from '@/shared/utils/toCleanSlug';
 
 interface Props {
