@@ -23,10 +23,12 @@ export const useGenres = () => useContext(GenresContext);
 
 export default function GenresProvider({
 	children,
+	initialGenres = [],
 }: {
 	children: React.ReactNode;
+	initialGenres?: Genre[];
 }) {
-	const [genres, setGenres] = useState<Genre[]>([]);
+	const [genres, setGenres] = useState<Genre[]>(initialGenres);
 
 	useEffect(() => {
 		let ignore = false;

@@ -13,7 +13,7 @@ export default function Genres({ genre_ids }: Props) {
 	const [isHovered, setIsHovered] = useState(false);
 	const { genresMap } = useGenres();
 
-	if (!genre_ids || genre_ids.length === 0 || genresMap.size === 0) {
+	if (!genre_ids || genre_ids.length === 0) {
 		return null;
 	}
 

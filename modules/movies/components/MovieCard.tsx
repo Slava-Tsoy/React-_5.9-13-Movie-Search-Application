@@ -1,6 +1,7 @@
-import Image from 'next/image';
-import { IMG_URL } from '@/modules/movies/api/config';
+// import Image from 'next/image';
+// import { IMG_URL } from '@/modules/movies/api/config';
 
+import MoviePoster from './MoviePoster';
 import Title from './Title';
 import VoteBadge from './VoteBadge';
 import ReleaseDate from './ReleaseDate';
@@ -31,20 +32,14 @@ export default function MovieCard({ card }: Props) {
 	return (
 		<div className="w-full px-3 py-2 bg-white md:p-0 md:w-[calc(50%-1.125rem)] shadow-[0_4px_12px_rgba(0,0,0,0.15)]">
 			<div className="flex">
-				{card.poster_path && (
-					<div className="w-full max-w-16.75 md:max-w-45.75 min-w-0">
-						<div className="relative aspect-16.75/25.75 md:aspect-45.75/70.25 w-full">
-							<Image
-								fill
-								sizes="(max-width: 768px) 60vw, 183px"
-								className="object-cover"
-								src={IMG_URL + card.poster_path}
-								alt={card.title}
-								loading="eager"
-							/>
-						</div>
+				<div className="w-full max-w-16.75 md:max-w-45.75 min-w-0">
+					<div className="relative aspect-16.75/25.75 md:aspect-45.75/70.25 w-full">
+						<MoviePoster
+							poster_path={card.poster_path}
+							title={card.title}
+						/>
 					</div>
-				)}
+				</div>
 				<div className="flex flex-col gap-2 grow min-w-65.75 p-0 pl-3 md:ps-5 md:p-3">
 					<div className="flex items-center justify-between gap-2">
 						<Title
