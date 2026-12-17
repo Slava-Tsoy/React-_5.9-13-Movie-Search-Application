@@ -58,6 +58,10 @@ export default function SearchInput({ defaultValue = '' }: Props) {
 			value={value}
 			onChange={handleSearchChange}
 			allowClear
+			className="outline-none! border! border-[#d9d9d9]! rounded-lg! hover:border-[#1677ff]!"
+			classNames={{
+				input: 'placeholder:text-[#bfbfbf]!',
+			}}
 		/>
 	);
 }
