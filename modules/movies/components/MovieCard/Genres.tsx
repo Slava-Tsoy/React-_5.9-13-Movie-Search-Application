@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, type SyntheticEvent, type MouseEvent } from 'react';
+import { useState, type SyntheticEvent } from 'react';
 import Link from 'next/link';
 import { useGenres } from '../../providers/GenresProvider';
 import { toCleanSlug } from '@/shared/utils/toCleanSlug';
@@ -19,10 +19,6 @@ export default function Genres({ genre_ids }: Props) {
 
 	const PIXELS_PER_SECOND = 50;
 	const START_DELAY_SECONDS = 0.4;
-
-	const handleClick = (e: MouseEvent<HTMLAnchorElement>) => {
-		e.preventDefault();
-	};
 
 	const handleEnter = (e: SyntheticEvent<HTMLUListElement>) => {
 		const el = e.currentTarget;
@@ -82,7 +78,6 @@ export default function Genres({ genre_ids }: Props) {
 						<li key={key}>
 							<Link
 								href={`/genre/${slug}`}
-								onClick={handleClick}
 								className="block bg-[#FAFAFA] border border-[#D9D9D9] rounded-sm px-1 py-0.5 text-nowrap"
 							>
 								{genre.name}
