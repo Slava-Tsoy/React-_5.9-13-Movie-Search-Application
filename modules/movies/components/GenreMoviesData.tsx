@@ -54,10 +54,10 @@ export default async function GenreMoviesData({ params, searchParams }: Props) {
 				</h1>
 				<Link
 					href="/"
-					className="inline-flex items-center gap-0.5 text-sm text-[#1677ff] hover:underline"
+					aria-label="Back to search"
+					className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-black transition-colors hover:bg-black/5 hover:text-[#1677ff]"
 				>
 					<MdArrowBack className="text-base" />
-					<span>Back to Search</span>
 				</Link>
 			</div>
 			{!results || results.length === 0 ? (

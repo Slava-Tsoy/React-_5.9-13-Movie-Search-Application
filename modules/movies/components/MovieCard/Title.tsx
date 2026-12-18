@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, type SyntheticEvent, type MouseEvent } from 'react';
+import { useState, type SyntheticEvent } from 'react';
 import Link from 'next/link';
 import { toCleanSlug } from '@/shared/utils/toCleanSlug';
 
@@ -16,10 +16,6 @@ export default function Title({ id, title, original_title }: Props) {
 
 	const PIXELS_PER_SECOND = 50;
 	const START_DELAY_SECONDS = 0.4;
-
-	const handleClick = (e: MouseEvent<HTMLAnchorElement>) => {
-		e.preventDefault();
-	};
 
 	const handleEnter = (e: SyntheticEvent<HTMLDivElement>) => {
 		const el = e.currentTarget;
@@ -66,9 +62,7 @@ export default function Title({ id, title, original_title }: Props) {
 				onTouchCancel={handleLeave}
 				className="transition-transform ease-linear"
 			>
-				<Link href={`/movie/${slug}`} onClick={handleClick}>
-					{title}
-				</Link>
+				<Link href={`/movie/${slug}`}>{title}</Link>
 			</div>
 			<div
 				className={`pointer-events-none absolute inset-y-0 left-full shadow-[0_0_12px_12px_white] transition-opacity duration-300 ${isHovered ? 'opacity-0 delay-400' : 'opacity-100 delay-0'}`}
