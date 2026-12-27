@@ -1,7 +1,6 @@
-import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { MdArrowBack } from 'react-icons/md';
 import { getMovieDetails } from '../../api/getMovieDetails';
+import DetailsHeader from './DetailsHeader';
 import Poster from '../MovieCard/Poster';
 import VoteBadge from '../MovieCard/VoteBadge';
 import ReleaseDate from '../MovieCard/ReleaseDate';
@@ -34,18 +33,10 @@ export default async function MovieDetailsContent({ params }: Props) {
 
 	return (
 		<>
-			<div className="flex items-center justify-between gap-4 border-b border-gray-200 pb-4 md:pb-6">
-				<h1 className="text-3xl font-medium text-gray-900">
-					{movie.title}
-				</h1>
-				<Link
-					href="/"
-					aria-label="Back to search"
-					className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-black transition-colors hover:bg-black/5 hover:text-[#1677ff]"
-				>
-					<MdArrowBack className="text-base" />
-				</Link>
-			</div>
+			<DetailsHeader
+				title={movie.title}
+				original_title={movie.original_title}
+			/>
 
 			<div className="flex flex-col gap-4 md:gap-6 md:flex-row">
 				<div className="flex flex-col items-center gap-4">
@@ -70,12 +61,9 @@ export default async function MovieDetailsContent({ params }: Props) {
 				<div className="flex flex-1 flex-col gap-4">
 					<div className="flex items-start justify-between gap-4">
 						<div>
-							<h2 className="text-2xl font-medium text-black">
-								{movie.title}
-							</h2>
-							{movie.original_title !== movie.title && (
-								<div className="text-sm text-gray-400">
-									{movie.original_title}
+							{movie.tagline && (
+								<div className="text-sm italic text-gray-500">
+									{movie.tagline}
 								</div>
 							)}
 						</div>
@@ -84,12 +72,6 @@ export default async function MovieDetailsContent({ params }: Props) {
 							size="w-10 h-10"
 						/>
 					</div>
-
-					{movie.tagline && (
-						<div className="text-sm italic text-gray-500">
-							{movie.tagline}
-						</div>
-					)}
 
 					<div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-[#827E7E]">
 						<ReleaseDate release_date={movie.release_date} />
