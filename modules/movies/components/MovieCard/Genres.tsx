@@ -4,6 +4,7 @@ import { useState, type SyntheticEvent } from 'react';
 import Link from 'next/link';
 import { useGenres } from '../../providers/GenresProvider';
 import { toCleanSlug } from '@/shared/utils/toCleanSlug';
+import { toCapitalize } from '@/shared/utils/toCapitalize';
 
 interface Props {
 	genre_ids: number[];
@@ -73,6 +74,7 @@ export default function Genres({ genre_ids }: Props) {
 					}
 
 					const slug = `${genre.id}-${toCleanSlug(genre.original_name)}`;
+					const name = toCapitalize(genre.name);
 
 					return (
 						<li key={key}>
@@ -80,7 +82,7 @@ export default function Genres({ genre_ids }: Props) {
 								href={`/genre/${slug}`}
 								className="block bg-[#FAFAFA] border border-[#D9D9D9] rounded-sm px-1 py-0.5 text-nowrap"
 							>
-								{genre.name}
+								{name}
 							</Link>
 						</li>
 					);

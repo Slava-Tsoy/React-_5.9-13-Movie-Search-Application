@@ -1,11 +1,11 @@
 import { notFound } from 'next/navigation';
 import { getMovieDetails } from '../../api/getMovieDetails';
 import DetailsHeader from './DetailsHeader';
-import Poster from '../MovieCard/Poster';
-import VoteBadge from '../MovieCard/VoteBadge';
-import ReleaseDate from '../MovieCard/ReleaseDate';
-import Genres from '../MovieCard/Genres';
-import MovieRate from '../MovieCard/MovieRate';
+import DetailsPoster from './DetailsPoster';
+import DetailsMovieRate from './DetailsMovieRate';
+import DetailsVoteBadge from './DetailsVoteBadge';
+import DetailsMovieMeta from './DetailsMovieMeta';
+import DetailsGenres from './DetailsGenres';
 
 interface Props {
 	params: Promise<{
@@ -28,8 +28,6 @@ export default async function MovieDetailsContent({ params }: Props) {
 	}
 
 	const genreIds = movie.genres.map((g) => g.id);
-	const hours = movie.runtime ? Math.floor(movie.runtime / 60) : 0;
-	const minutes = movie.runtime ? movie.runtime % 60 : 0;
 
 	return (
 		<>
@@ -40,58 +38,35 @@ export default async function MovieDetailsContent({ params }: Props) {
 
 			<div className="flex flex-col gap-4 md:gap-6 md:flex-row">
 				<div className="flex flex-col items-center gap-4">
-					<div className="relative mx-auto w-full aspect-2/3 min-[381px]:h-96 min-[381px]:w-64 min-[381px]:aspect-auto shrink-0 overflow-hidden rounded-md shadow-md md:mx-0 md:h-105 md:w-70">
-						<Poster
-							poster_path={movie.poster_path}
-							title={movie.title}
-						/>
-					</div>
-
-					<div className="flex flex-col gap-2">
-						<div className="text-xs text-gray-500">
-							Your rating:
-						</div>
-						<MovieRate
-							movieId={movie.id}
-							initialRating={movie.userRating}
-						/>
-					</div>
+					<DetailsPoster
+						poster_path={movie.poster_path}
+						title={movie.title}
+					/>
 				</div>
 
 				<div className="flex flex-1 flex-col gap-4">
-					<div className="flex items-start justify-between gap-4">
-						<div>
-							{movie.tagline && (
-								<div className="text-sm italic text-gray-500">
-									{movie.tagline}
-								</div>
-							)}
+					{movie.tagline && (
+						<div className="text-sm italic text-gray-500">
+							{movie.tagline}
 						</div>
-						<VoteBadge
-							voteAverage={movie.vote_average}
-							size="w-10 h-10"
+					)}
+					<div className="flex items-center justify-between gap-4">
+						<DetailsMovieRate
+							movieId={movie.id}
+							initialRating={movie.userRating}
 						/>
+						<DetailsVoteBadge voteAverage={movie.vote_average} />
 					</div>
 
-					<div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-[#827E7E]">
-						<ReleaseDate release_date={movie.release_date} />
-						{movie.runtime ? (
-							<div>
-								Duration: {hours > 0 ? `${hours}h ` : ''}
-								{minutes}m
-							</div>
-						) : null}
-						{movie.production_countries.length > 0 && (
-							<div>
-								Country:{' '}
-								{movie.production_countries
-									.map((c) => c.name)
-									.join(', ')}
-							</div>
-						)}
-					</div>
+					<DetailsMovieMeta
+						release_date={movie.release_date}
+						runtime={movie.runtime}
+						production_countries={movie.production_countries}
+					/>
 
-					{genreIds.length > 0 && <Genres genre_ids={genreIds} />}
+					{genreIds.length > 0 && (
+						<DetailsGenres genre_ids={genreIds} />
+					)}
 
 					<div className="text-sm leading-relaxed text-black/85">
 						{movie.overview ||
