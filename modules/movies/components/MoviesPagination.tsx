@@ -9,11 +9,18 @@ interface Props {
 	totalResults?: number;
 }
 
-export default function MoviesPagination({ currentPage, totalPages }: Props) {
+export default function MoviesPagination({
+	currentPage,
+	totalPages,
+	totalResults,
+}: Props) {
 	const router = useRouter();
 	const pathname = usePathname();
 	const searchParams = useSearchParams();
 	const safeTotalPages = Math.min(totalPages, 500);
+	const safeTotalResults = totalResults
+		? Math.min(totalResults, 10000)
+		: safeTotalPages * 20;
 
 	if (safeTotalPages <= 1) {
 		return null;
@@ -36,7 +43,7 @@ export default function MoviesPagination({ currentPage, totalPages }: Props) {
 		<Pagination
 			align="center"
 			current={currentPage}
-			total={safeTotalPages}
+			total={safeTotalResults}
 			pageSize={20}
 			showSizeChanger={false}
 			onChange={handlePageChange}
