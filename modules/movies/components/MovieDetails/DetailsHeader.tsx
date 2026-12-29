@@ -7,8 +7,8 @@ interface Props {
 
 export default function DetailsHeader({ title, original_title }: Props) {
 	return (
-		<div className="flex items-center justify-between gap-4">
-			<div className="flex-1 overflow-x-auto text-nowrap">
+		<div className="flex justify-between gap-4">
+			<div className="flex-1">
 				<h1 className="text-2xl font-medium text-black">{title}</h1>
 				{original_title !== title && (
 					<div className="text-sm text-gray-400">
