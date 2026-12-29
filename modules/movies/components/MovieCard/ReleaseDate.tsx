@@ -19,7 +19,7 @@ export default function ReleaseDate({ release_date }: Props) {
 		);
 	}
 
-	const date = format(parseISO(release_date), 'MMMM d, yyyy');
+	const date = format(parsedDate, 'MMMM d, yyyy');
 
 	return <div className="text-xs text-[#827E7E]">{date}</div>;
 }
