@@ -1,5 +1,4 @@
-import Link from 'next/link';
-import { MdArrowBack } from 'react-icons/md';
+import BackButton from '../BackButton';
 
 interface Props {
 	title: string;
@@ -17,13 +16,7 @@ export default function DetailsHeader({ title, original_title }: Props) {
 					</div>
 				)}
 			</div>
-			<Link
-				href="/"
-				aria-label="Back to search"
-				className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#1677ff]/20 text-[#1677ff] border-[#1677ff] border-3 transition-colors hover:bg-[#1677ff] hover:text-white"
-			>
-				<MdArrowBack className="text-[20px]" />
-			</Link>
+			<BackButton />
 		</div>
 	);
 }

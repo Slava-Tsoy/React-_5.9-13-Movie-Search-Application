@@ -43,6 +43,7 @@ export default function MovieCard({ card }: Props) {
 							id={card.id}
 							title={card.title}
 							original_title={card.original_title}
+							rating={card.rating ?? 0}
 						/>
 						<VoteBadge voteAverage={card.vote_average} />
 					</div>

@@ -8,13 +8,15 @@ import DetailsMovieMeta from './DetailsMovieMeta';
 import DetailsGenres from './DetailsGenres';
 
 interface Props {
-	params: Promise<{
-		slug: string;
-	}>;
+	params: Promise<{ slug: string }>;
+	searchParams: Promise<{ rating?: string }>;
 }
 
-export default async function MovieDetailsContent({ params }: Props) {
-	const { slug } = await params;
+export default async function MovieDetailsContent({
+	params,
+	searchParams,
+}: Props) {
+	const [{ slug }, { rating }] = await Promise.all([params, searchParams]);
 	const movieId = Number.parseInt(slug, 10);
 
 	if (!Number.isFinite(movieId) || movieId <= 0) {
@@ -28,6 +30,8 @@ export default async function MovieDetailsContent({ params }: Props) {
 	}
 
 	const genreIds = movie.genres.map((g) => g.id);
+	const urlRating = Number(rating) || 0;
+	const initialRating = movie.userRating || urlRating;
 
 	return (
 		<>
@@ -53,7 +57,7 @@ export default async function MovieDetailsContent({ params }: Props) {
 					<div className="flex items-center justify-between gap-4">
 						<DetailsMovieRate
 							movieId={movie.id}
-							initialRating={movie.userRating}
+							initialRating={initialRating}
 						/>
 						<DetailsVoteBadge voteAverage={movie.vote_average} />
 					</div>

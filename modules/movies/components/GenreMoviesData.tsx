@@ -1,11 +1,12 @@
-import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { Empty } from 'antd';
-import { MdArrowBack } from 'react-icons/md';
 import { getGenres } from '../api/getGenres';
 import { getMoviesByGenre } from '../api/getMoviesByGenre';
+
+import BackButton from './BackButton';
 import MovieList from './MovieList';
 import MoviesPagination from './MoviesPagination';
+
 import { toSplitSlug } from '@/shared/utils/toSplitSlug';
 import { toCapitalize } from '@/shared/utils/toCapitalize';
 
@@ -52,13 +53,7 @@ export default async function GenreMoviesData({ params, searchParams }: Props) {
 				<h1 className="text-xl font-medium text-gray-900">
 					{genreTitle}
 				</h1>
-				<Link
-					href="/"
-					aria-label="Back to search"
-					className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-black transition-colors hover:bg-black/5 hover:text-[#1677ff]"
-				>
-					<MdArrowBack className="text-base" />
-				</Link>
+				<BackButton />
 			</div>
 			{!results || results.length === 0 ? (
 				<Empty description="No movies found in this genre" />
