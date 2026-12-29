@@ -86,8 +86,9 @@ npm run dev
 │       │   ├── createGuestSession.ts     # Запрос новой гостевой сессии
 │       │   ├── getGenres.ts              # Запрос и объединение RU/EN жанров
 │       │   ├── getMovieDetails.ts        # Запрос деталей фильма и личной оценки (/account_states)
+│       │   ├── getMovieRate.ts           # Отправка и удаление оценки фильма (бывший rateMovie.ts)
 │       │   ├── getMoviesByGenre.ts       # Запрос фильмов по ID жанра (/discover/movie)
-│       │   └── rateMovie.ts              # Отправка и удаление оценки фильма
+│       │   └── getRatedMoviesMap.ts      # Загрузка всех страниц оценённых фильмов в Map
 │       ├── components/                   # Компоненты модуля фильмов
 │       │   ├── MovieCard/                # Составная карточка фильма и её подкомпоненты
 │       │   │   ├── Genres.tsx            # Бейджи жанров со ссылками на /genre/[slug]
