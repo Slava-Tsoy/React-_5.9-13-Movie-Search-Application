@@ -56,6 +56,7 @@ export default async function MovieDetailsContent({
 					)}
 					<div className="flex items-center justify-between gap-4">
 						<DetailsMovieRate
+							key={`${movie.id}-${initialRating ?? 0}`}
 							movieId={movie.id}
 							initialRating={initialRating}
 						/>

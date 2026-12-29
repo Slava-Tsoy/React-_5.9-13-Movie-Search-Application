@@ -54,6 +54,7 @@ export default function MovieCard({ card }: Props) {
 					<div className="flex-col gap-2 grow hidden md:flex">
 						<Overview overview={card.overview} scrollable={true} />
 						<MovieRate
+							key={`${card.id}-${card.rating ?? 0}`}
 							movieId={card.id}
 							initialRating={card.rating ?? 0}
 							align="justify-start"
@@ -64,6 +65,7 @@ export default function MovieCard({ card }: Props) {
 			<div className="mt-2 flex flex-col gap-2 md:hidden">
 				{card.overview && <Overview overview={card.overview} />}
 				<MovieRate
+					key={`${card.id}-${card.rating ?? 0}`}
 					movieId={card.id}
 					initialRating={card.rating ?? 0}
 					align="justify-end"
