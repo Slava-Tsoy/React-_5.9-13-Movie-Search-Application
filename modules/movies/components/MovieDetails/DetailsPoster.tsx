@@ -20,13 +20,15 @@ export default function DetailsPoster({ poster_path, title }: Props) {
 
 	if (!poster_path) {
 		return (
-			<Image
-				fill
-				sizes="(max-width: 768px) 60vw, 183px"
-				className="object-cover"
-				src={image_url}
-				alt={title}
-			/>
+			<div className="relative mx-auto w-full aspect-2/3 min-[381px]:h-96 min-[381px]:w-64 min-[381px]:aspect-auto shrink-0 overflow-hidden rounded-md shadow-md md:mx-0 md:h-105 md:w-70">
+				<Image
+					fill
+					sizes="(max-width: 768px) 60vw, 183px"
+					className="object-cover"
+					src={image_url}
+					alt={title}
+				/>
+			</div>
 		);
 	}
 
